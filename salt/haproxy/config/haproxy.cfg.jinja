@@ -131,6 +131,11 @@ frontend main
     acl letsencrypt-well-known-acl path_beg /.well-known/acme-challenge/
     use_backend letsencrypt-well-known if letsencrypt-well-known-acl
 
+
+    # Block for spamming us with 40k+ requests
+    acl bad_bot hdr_sub(User-Agent) -i ExaSearchBot
+    http-request silent-drop if bad_bot
+        
     # Determine if this request has TLS on the client side or not.
     acl is_tls ssl_fc
 
